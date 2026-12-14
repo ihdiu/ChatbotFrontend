@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { tokenStore } from '../auth/tokenStore';
 import { useAuth } from '../auth/useAuth';
-import { clearPendingMessage } from '../hooks/useChat';
+import { chatStore } from '../hooks/chatStore';
 
 export function Layout() {
   const { isLoggedIn } = useAuth();
@@ -19,7 +19,7 @@ export function Layout() {
   }, [pathname]);
 
   const logout = () => {
-    clearPendingMessage();
+    chatStore.reset();
     navigate('/');
     // Clear after leaving the protected page so the guard does not redirect to /login.
     setTimeout(() => tokenStore.clear(), 0);

@@ -4,20 +4,20 @@ import { MessageBubble } from '../components/MessageBubble';
 import { useChat } from '../hooks/useChat';
 
 export function ChatPage() {
-  const { history, reloadHistory, messages, send, streamingId, sendMessage, retrySend } = useChat();
+  const { history, reloadHistory, messages, status, error, streamingId, sendMessage, retrySend } = useChat();
   const [draft, setDraft] = useState('');
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
-  const sending = send.status === 'sending';
+  const sending = status === 'sending';
   // Block new messages until a failed one is retried, so it is never silently dropped.
-  const blocked = sending || send.status === 'error' || history.status !== 'success';
+  const blocked = sending || status === 'error' || history.status !== 'success';
 
   const scrollToEnd = useCallback(() => {
     const element = log.current;
     if (element) element.scrollTop = element.scrollHeight;
   }, []);
 
-  useEffect(scrollToEnd, [messages.length, send.status, scrollToEnd]);
+  useEffect(scrollToEnd, [messages.length, status, scrollToEnd]);
   useEffect(() => { if (!blocked) input.current?.focus(); }, [blocked]);
 
   const submit = (event?: FormEvent) => {
@@ -25,7 +25,7 @@ export function ChatPage() {
     const text = draft.trim();
     if (!text || blocked) return;
     setDraft('');
-    void sendMessage(text);
+    sendMessage(text);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -55,7 +55,7 @@ export function ChatPage() {
             <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
           </div>
         )}
-        {send.status === 'error' && <ErrorNotice message={send.message} onRetry={retrySend} />}
+        {status === 'error' && <ErrorNotice message={error} onRetry={retrySend} />}
       </div>
       <form className="composer" onSubmit={submit}>
         <label htmlFor="message" className="visually-hidden">Message</label>

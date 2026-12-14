@@ -5,6 +5,7 @@ import { login } from '../api/services';
 import type { LoginRedirectState } from '../auth/ProtectedRoute';
 import { tokenStore } from '../auth/tokenStore';
 import { useAuth } from '../auth/useAuth';
+import { chatStore } from '../hooks/chatStore';
 
 export function LoginPage() {
   const { isLoggedIn } = useAuth();
@@ -25,7 +26,9 @@ export function LoginPage() {
     setBusy(true);
     setError('');
     try {
-      tokenStore.set(await login({ username: username.trim(), password }));
+      const token = await login({ username: username.trim(), password });
+      rememberUser(username.trim());
+      tokenStore.set(token);
     } catch (caught) {
       setError(errorMessage(caught));
       setBusy(false);
@@ -48,4 +51,15 @@ export function LoginPage() {
       <button type="submit" className="button" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
     </form>
   );
+}
+
+const LAST_USER_KEY = 'chatbot.user';
+
+/** An unsent message survives re-login by the same user only. */
+function rememberUser(username: string): void {
+  try {
+    const previous = sessionStorage.getItem(LAST_USER_KEY);
+    if (previous && previous !== username) chatStore.reset();
+    sessionStorage.setItem(LAST_USER_KEY, username);
+  } catch { /* storage blocked */ }
 }
