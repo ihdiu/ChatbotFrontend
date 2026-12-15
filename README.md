@@ -46,7 +46,7 @@ Components never call Axios; pages go through `services.ts`.
 
 ## Tests
 
-Seven cases across three files: the Axios interceptors (token header, 401 sign-out, login 401 is not expiry, GET retried but chat POST not), the route guard (redirect, and redirect on live expiry) and the message bubble.
+Six cases across three files: the Axios interceptors (token header, 401 sign-out, login 401 is not expiry, GET retried but chat POST not), the route guard (redirect, and redirect on live expiry) and the message bubble.
 
 ## Honest trade-offs and gaps
 
