@@ -36,20 +36,31 @@ export function LoginPage() {
   };
 
   return (
-    <form className="card login" onSubmit={submit} noValidate>
-      <h1>Log in</h1>
-      {state?.expired && (
-        <p className="notice" role="status">Your session expired. Please log in again.</p>
-      )}
-      <label htmlFor="username">Username</label>
-      <input id="username" autoComplete="username" autoFocus placeholder="candidate-yourname"
-        value={username} onChange={(e) => setUsername(e.target.value)} />
-      <label htmlFor="password">Password</label>
-      <input id="password" type="password" autoComplete="current-password"
-        value={password} onChange={(e) => setPassword(e.target.value)} />
-      {error && <p className="error-text" role="alert">{error}</p>}
-      <button type="submit" className="button" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
-    </form>
+    <div className="login-page">
+      <form className="card login" onSubmit={submit} noValidate>
+        <div className="login-header">
+          <h1>Log in</h1>
+          <p className="muted">Welcome back! Please sign in to continue.</p>
+        </div>
+        {state?.expired && (
+          <p className="notice" role="status">Your session expired. Please log in again.</p>
+        )}
+        <div className="field">
+          <label htmlFor="username">Username</label>
+          <input id="username" autoComplete="username" autoFocus placeholder="Enter your username"
+            value={username} onChange={(e) => setUsername(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="password">Password</label>
+          <input id="password" type="password" autoComplete="current-password" placeholder="Enter your password"
+            value={password} onChange={(e) => setPassword(e.target.value)} />
+        </div>
+        {error && <p className="error-text" role="alert">{error}</p>}
+        <button type="submit" className="button login-submit" disabled={busy}>
+          {busy ? 'Logging in…' : 'Log in'}
+        </button>
+      </form>
+    </div>
   );
 }
 
